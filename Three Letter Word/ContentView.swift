@@ -9,13 +9,12 @@ import SwiftUI
 struct ContentView: View {
     @State private var letter = ""
     @State private var counter = 0
+    @State private var selectedLetters = ["","",""]
     let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     var body: some View {
         
         VStack {
             Text("Three Letter Word")
-                .font(.largeTitle)
-                .bold()
                 .padding()
             Text("Tap the gray box to change the letter")
             CustomLetterBox(color: .gray, text: letter)
@@ -27,6 +26,15 @@ struct ContentView: View {
                         counter = 0
                     }
                 }
+            Text("Tap a red box to select that letter")
+            HStack {
+                ForEach(0..<3) { index in
+                    CustomLetterBox(color: .red, text: selectedLetters[index])
+                        .onTapGesture{
+                            selectedLetters[index] = letter
+                        }
+                }
+            }
         }
     }
 }
